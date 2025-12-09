@@ -1,0 +1,47 @@
+class Rectangulo:
+    def __init__(self, base, altura):
+        self.base = base
+        self.altura = altura
+    
+    def leer(self):
+        self.base = int(input("Ingrese base: "))
+        self.altura = int(input("Ingrese altura: "))
+        
+    def mostrar(self):
+        print(f"La base es: {self.base}")
+        print(f"La altura es: {self.altura}")
+        
+    def area(self):
+        area = self.base * self.altura
+        print("El área del rectángulo es:", area)
+
+    def perimetro(self):
+        perimetro = 2 * (self.base + self.altura)
+        print("El perímetro es:", perimetro)
+
+    def diametro(self):
+        # Diagonal del rectángulo (Teorema de Pitágoras)
+        diagonal = (self.base**2 + self.altura**2)**0.5
+        return diagonal
+
+
+# === PRIMER RECTÁNGULO ===
+rectangulo1 = Rectangulo(1, 2)
+rectangulo1.mostrar()
+rectangulo1.area()
+
+print("El diámetro es:", rectangulo1.diametro())
+
+print("Estamos mostrando los métodos del rectángulo 2:")
+rectangulo2 = Rectangulo(5, 3)
+rectangulo2.mostrar()
+rectangulo2.area()
+
+print("======== Sobrescritura ========")
+rectangulo1 = rectangulo2  # ahora rectángulo1 es igual a rectángulo2
+rectangulo1.mostrar()
+
+print("Ingrese nuevos valores para rectángulo1:")
+rectangulo1.leer()
+rectangulo1.mostrar()
+rectangulo1.area()
