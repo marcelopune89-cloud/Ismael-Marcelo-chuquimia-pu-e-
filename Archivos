@@ -1,0 +1,45 @@
+# Archivo de texto del empleado
+
+def crearArchivo():
+    # "w" crea o sobrescribe el archivo
+    archi = open("C://lab24nov//EMPLEADOS.TXT", "w")
+    archi.write("CI,Nombre,Direccion\n")
+    archi.close()
+
+
+def insertarDatosEnArchivo():
+    # "a" para agregar registros
+    archi = open("C://lab24nov//EMPLEADOS.TXT", "a")
+
+    while True:
+        CI = input("Ingrese CI del empleado (enter para terminar): ")
+        if not CI:   # Si está vacío, termina
+            break
+
+        nombre = input("Ingrese el nombre: ")
+        direccion = input("Ingrese la dirección: ")
+
+        datos = f"{CI},{nombre},{direccion}\n"
+        archi.write(datos)
+
+    archi.close()
+def leerArchivo():
+    archi=open("C://lab24nov//EMPLEADOS.TXT", "r")
+    datos=archi.readlines()
+    datos=datos[1:]# elimina la primera fila
+    for r in datos:
+        x=r.strip()#evitar espacios del inicio y del final de un texto
+        x=x.split(",")# cortar el texto hasta la coma
+        print(f"CI: {x[0]}")
+        print(f"nombre: {x[1]}")
+        print(f"direccion: {x[2]}")
+    archi.close()
+
+
+def main():
+    #crearArchivo()
+    #insertarDatosEnArchivo()
+    leerArchivo()
+
+
+main()
